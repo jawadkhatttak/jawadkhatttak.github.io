@@ -1,0 +1,430 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Jawad Abdul Bari · Software Engineer | Backend</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column. Hero pairs an intro with a JSON "response" card; projects are stacked cards with fixed-order facts; skills in three confidence levels. */
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --ink: #131A24;
+  --muted: #566274;
+  --line: #DCE1E9;
+  --accent: #1F4FD8;
+  --accent-ink: #FFFFFF;
+  --tag: #E8EEFB;
+  --ok: #17703F;
+  --warn: #8F5600;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1219; --surface: #151B25; --ink: #E8ECF2; --muted: #9AA6B8; --line: #263042;
+    --accent: #86A5FF; --accent-ink: #0E1219; --tag: #1B2640; --ok: #5BCB8F; --warn: #E3A94F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1219; --surface: #151B25; --ink: #E8ECF2; --muted: #9AA6B8; --line: #263042;
+  --accent: #86A5FF; --accent-ink: #0E1219; --tag: #1B2640; --ok: #5BCB8F; --warn: #E3A94F;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.mono { font-family: var(--font-mono); }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* top bar */
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.bar strong { font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; padding-block: 56px 48px; align-items: start; }
+.hero h1 { font-size: clamp(40px, 7vw, 68px); font-weight: 700; letter-spacing: -0.02em; }
+.hero .role { margin-top: 14px; font-family: var(--font-display); font-size: 20px; color: var(--muted); }
+.hero .intro { margin-top: 22px; max-width: 58ch; }
+.hero .intro + .intro { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-block; padding: 10px 18px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { border-color: var(--accent); }
+.card-json { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.card-json .head { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.card-json pre { margin: 0; padding: 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; }
+.k { color: var(--accent); }
+.s { color: var(--ink); }
+.c { color: var(--muted); }
+
+/* sections */
+section { padding-block: 48px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 600; letter-spacing: -0.01em; }
+.sec-head p { color: var(--muted); max-width: 60ch; }
+
+/* projects */
+.projects { display: grid; gap: 20px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 36px; }
+.proj > * { min-width: 0; }
+.proj .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; align-items: center; }
+.proj h3 { font-size: 24px; font-weight: 600; }
+.pill { font-family: var(--font-mono); font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.ok { color: var(--ok); }
+.pill.warn { color: var(--warn); }
+.pill.plain { color: var(--muted); }
+.proj .lead { margin-bottom: 14px; }
+.proj ul.pts li { position: relative; padding-left: 18px; margin-top: 8px; font-size: 15px; }
+.proj ul.pts li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--accent); }
+.facts { display: grid; gap: 16px; align-content: start; }
+.facts h4 { margin: 0 0 6px; font-weight: 500; }
+.facts p, .facts li { font-size: 14px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-family: var(--font-mono); font-size: 12px; padding: 3px 9px; border-radius: 4px; background: var(--tag); color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+
+.small-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+.small { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.small h3 { font-size: 18px; font-weight: 600; }
+.small p { font-size: 14px; color: var(--muted); }
+.small .links { margin-top: auto; padding-top: 4px; }
+.sub { font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-top: 36px; }
+
+/* skills */
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.level { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.level h3 { font-size: 18px; font-weight: 600; }
+.level .desc { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
+.level .chips li { font-size: 13px; }
+.note { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+/* decisions */
+.decisions { display: grid; gap: 0; }
+.decisions li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; padding-block: 18px; border-top: 1px solid var(--line); }
+.decisions li:last-child { border-bottom: 1px solid var(--line); }
+.decisions .where { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.decisions .what { font-weight: 600; margin-bottom: 2px; }
+.decisions p { font-size: 15px; color: var(--muted); }
+
+/* background */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+.two h3 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.list li { padding-block: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.list li span { display: block; color: var(--muted); font-size: 14px; }
+
+footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 36px 32px; gap: 28px; }
+  .proj { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+  .decisions li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<meta name="description" content="Jawad Abdul Bari, final-year BSCS student in Peshawar. Backend projects in Node.js, FastAPI, PostgreSQL and Solidity, with source and documented limits.">
+<meta property="og:type" content="website"><meta property="og:title" content="Jawad Abdul Bari · Software Engineer | Backend">
+<meta property="og:description" content="Backend projects with tests, security hardening and honestly documented limits.">
+</head><body>
+<div class="wrap">
+  <header class="bar">
+    <strong>Jawad Abdul Bari</strong>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="label">Final-year BSCS · Qurtuba University Peshawar</p>
+        <h1 style="margin-top:14px">Jawad Abdul Bari</h1>
+        <p class="role">Software Engineer | Backend</p>
+        <p class="intro">I am finishing a Bachelor of Science in Computer Science and looking for a backend developer internship or a junior backend role. I care most about what happens behind the interface: APIs, databases, authentication, validation and how a system fails.</p>
+        <p class="intro">My largest project is a university voting system that combines an Express backend, a relayer service and a Solidity contract on the Sepolia testnet. I learn by building a project end to end, then writing down what its design cannot do.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn" href="https://github.com/jawadkhatttak" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/jawad-abdul-bari/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="card-json" aria-label="Profile summary">
+        <div class="head"><span class="label">GET /jawad</span><span class="label">200 OK</span></div>
+<pre><span class="c">{</span>
+  <span class="k">"degree"</span>: <span class="s">"BSCS, final year"</span>,
+  <span class="k">"focus"</span>: [<span class="s">"Node.js and Express"</span>, <span class="s">"REST APIs"</span>, <span class="s">"FastAPI"</span>],
+  <span class="k">"databases"</span>: [<span class="s">"MongoDB"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"SQLite"</span>],
+  <span class="k">"also_built_with"</span>: [<span class="s">"Solidity"</span>, <span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Python"</span>],
+  <span class="k">"open_to"</span>: [<span class="s">"backend internship"</span>, <span class="s">"junior backend developer"</span>, <span class="s">"junior software engineer"</span>]
+<span class="c">}</span></pre>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="sec-head">
+        <h2>Projects</h2>
+        <p>Details come from the repositories and READMEs. Backend projects run locally and are not hosted, because they need databases, API keys or a funded test wallet. Setup steps are in each README.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="proj">
+          <div class="top">
+            <h3>Blockchain-Based University Voting System</h3>
+            <span class="pill warn">Final-year project · prototype</span>
+          </div>
+          <div>
+            <p class="lead">Anonymous elections for a university. A student proves they are eligible without revealing who they are, and the vote count is public.</p>
+            <ul class="pts">
+              <li>Students create a voting identity in the browser and prove eligibility with a Semaphore zero-knowledge proof.</li>
+              <li>A Solidity contract on Sepolia enforces one vote per registered student, rejects votes after the deadline and exposes results through <span class="mono">getResults()</span>.</li>
+              <li>A relayer service submits the proofs and pays gas, so students do not need a wallet.</li>
+              <li>An Express API handles login, registration and admin actions. Admins approve registrations, add voters in batches and open voting for a set time.</li>
+              <li>Organized as an npm workspaces monorepo with contracts, backend, relayer, frontend, scripts and docs.</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div>
+              <h4 class="label">Stack</h4>
+              <ul class="chips">
+                <li>Solidity 0.8.28</li><li>Hardhat 3</li><li>OpenZeppelin</li><li>Semaphore</li><li>Node.js</li><li>Express 5</li><li>TypeScript</li><li>MongoDB Atlas</li><li>React 19</li><li>Vite</li><li>ethers 6</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="label">Testing</h4>
+              <p>Hardhat/Mocha for contracts, <span class="mono">node:test</span> and Vitest for services and UI, Playwright for end-to-end runs. The README reports 119 tests in total. MetaMask admin transactions are checked by hand.</p>
+            </div>
+            <div>
+              <h4 class="label">Limits, as documented in the repo</h4>
+              <p>University login is simulated with demo accounts. Ballots are not encrypted, a voter could prove how they voted, and one admin key controls the election. It has not been used in a real election or independently audited.</p>
+            </div>
+            <div class="links">
+              <a href="https://github.com/jawadkhatttak/Blockchain-based-Voting-system-for-university" target="_blank" rel="noopener">Source on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="top"><h3>URL Guardian: phishing URL analysis engine</h3><span class="pill ok">3 versions · latest v3</span></div>
+          <div>
+            <p class="lead">Runs a URL through independent layers, correlates the signals and returns an explainable 0 to 100 risk score. Built in three versions, each one fixing a limit of the last.</p>
+            <ul class="pts">
+              <li><b>v1, frontend only:</b> 16 one-file rules (edit-distance typosquats, homographs, punycode, entropy, the <span class="mono">@</span> trick) and a suppression layer so overlapping signals are not counted twice.</li>
+              <li><b>v2, backend:</b> Express 5 API running DNS, WHOIS, HTML analysis and VirusTotal in parallel, with a correlation engine. Hardened with http/https only, a 2048-character limit, per-IP rate limiting, a CORS allowlist, helmet, a 10 KB body limit and keys in a git-ignored <span class="mono">.env</span>.</li>
+              <li><b>v3, persistence and evaluation:</b> SQLite scan history behind a versioned <span class="mono">/api/v1/scans</span> API, an evaluation harness, and a logistic regression written from scratch and blended with the heuristic.</li>
+              <li><b>Finding:</b> on a 28-sample corpus the model had perfect precision but lower recall than the heuristic (86.7%), and the hybrid only matched it. The ML added nothing measurable.</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div><h4 class="label">Stack</h4><ul class="chips"><li>Node.js</li><li>Express 5</li><li>SQLite (node:sqlite)</li><li>React 19</li><li>Vite</li><li>helmet</li><li>VirusTotal API</li><li>WhoisJSON API</li><li>ScrapingBee</li><li>node:test</li></ul></div>
+            <div><h4 class="label">Limits, as documented in the repo</h4><p>28 samples, so metrics are indicative only. Shortened URLs are not expanded, and a typosquat rule flags bbc.com against abc. Scores are heuristic, not a sole security control.</p></div>
+            <div class="links"><a href="https://github.com/jawadkhatttak/URL-Guardian-v3" target="_blank" rel="noopener">v3</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v2" target="_blank" rel="noopener">v2</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v1" target="_blank" rel="noopener">v1</a></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="top">
+            <h3>RAG Document Assistant</h3>
+            <span class="pill ok">Working application</span>
+          </div>
+          <div>
+            <p class="lead">Upload PDF or text files, ask questions, and get answers drawn from those documents, with the source passages and similarity scores shown.</p>
+            <ul class="pts">
+              <li>FastAPI backend with separate modules for chunking, embeddings, vector store, retrieval and LLM calls.</li>
+              <li>Embeddings (MiniLM-L6-v2) and FAISS search run locally. Only answer generation calls an external model through OpenRouter.</li>
+              <li>Warns when the best match scores below 0.4 instead of presenting a weak answer as reliable.</li>
+              <li>SHA-256 hashing detects duplicate uploads, and the index persists between runs.</li>
+              <li>React frontend. pytest suite with the OpenRouter call mocked.</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div>
+              <h4 class="label">Stack</h4>
+              <ul class="chips">
+                <li>Python 3.12</li><li>FastAPI</li><li>FAISS</li><li>sentence-transformers</li><li>PyMuPDF</li><li>React 19</li><li>Vite</li><li>pytest</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="label">Limits, as documented in the repo</h4>
+              <p>No page numbers, no OCR, no document deletion. One server process, and exact search that suits roughly 100,000 vectors.</p>
+            </div>
+            <div class="links">
+              <a href="https://github.com/jawadkhatttak/rag-document-assistant" target="_blank" rel="noopener">Source on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="top"><h3>PaperWise: exam tutor for BISE Peshawar</h3><span class="pill plain">Nearly complete · runs locally</span></div>
+          <div>
+            <p class="lead">A study tool for Class 9 and 10 Chemistry and Physics. A student asks a question and gets an exam-style answer with textbook page citations, sees where it appeared in past papers, then practises with marking and mock exams.</p>
+            <ul class="pts">
+              <li>Hybrid retrieval: FAISS embeddings and BM25 merged by rank fusion. If no AI key works, it quotes the textbook instead.</li>
+              <li>Page numbers and past-paper references come from the database, never from the model, and a citation that matches no retrieved passage is removed.</li>
+              <li>FastAPI with PostgreSQL, SQLAlchemy and Alembic migrations. React 19 and TypeScript frontend, with progress kept in the browser.</li>
+              <li>Transcribed past-paper questions stay unreviewed until a person approves them. 216 backend and 25 frontend tests, per the README.</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div><h4 class="label">Stack</h4><ul class="chips"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>FAISS</li><li>BM25</li><li>React 19</li><li>TypeScript</li><li>pytest</li><li>Vitest</li></ul></div>
+            <div><h4 class="label">Measured</h4><p>Right textbook page in the top 3 for 96.0% of 101 development questions. AI answers judged correct for 81% of 37 questions (74% on textbook ones). Small sets, written and judged with AI help, not by an examiner.</p></div>
+            <div><h4 class="label">Limits</h4><p>Textbooks and papers are not included for copyright reasons, so a fresh copy starts empty. One Windows PC, no accounts. Repository not public yet.</p></div>
+          </div>
+        </article>
+
+      </div>
+
+      <h3 class="sub">Smaller projects</h3>
+      <div class="small-grid">
+        <article class="small">
+          <h3>VisionAI image classifier</h3>
+          <p>Upload an image and get the top 5 predicted classes with confidence scores. The Vision Transformer model <span class="mono">Xenova/vit-base-patch16-224</span> runs in the browser through Transformers.js, hosted on Hugging Face Spaces. Built during the HCCDA-AI course at Arfa Karim Technology Incubator.</p>
+          <div class="links"><a href="https://huggingface.co/spaces/AmnesiaX/VisionAI" target="_blank" rel="noopener">Hugging Face Space</a></div>
+        </article>
+        <article class="small">
+          <h3>Personal Finance CSV Dashboard</h3>
+          <p>Drop in a bank CSV export and see spending by category and month. Everything runs in the browser, so the data never leaves the machine. Rule-based classifier, manual category overrides, Chart.js and PapaParse.</p>
+          <div class="links"><a href="https://github.com/jawadkhatttak/Personal-Finance-CSV-Dashboard" target="_blank" rel="noopener">Source on GitHub</a></div>
+        </article>
+        <article class="small">
+          <h3>GitHub Profile Analyzer</h3>
+          <p>Language breakdown, top repositories and a rule-based developer badge for any GitHub user. Paginated API calls run in parallel, and a 30-minute cache keeps it under the 60 requests per hour unauthenticated limit.</p>
+          <div class="links"><a href="https://github.com/jawadkhatttak/GitHub-Profile-Analyzer" target="_blank" rel="noopener">Source on GitHub</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <h2>Skills</h2>
+        <p>Grouped by how much I have used them, not by percentages.</p>
+      </div>
+      <div class="levels">
+        <div class="level">
+          <h3>Used in projects</h3>
+          <p class="desc">Present in code I have written.</p>
+          <ul class="chips">
+            <li>JavaScript</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>REST APIs</li><li>MongoDB</li><li>Python</li><li>FastAPI</li><li>FAISS</li><li>Solidity</li><li>Hardhat</li><li>Semaphore (ZK proofs)</li><li>React</li><li>Vite</li><li>HTML and CSS</li><li>pytest</li><li>Vitest</li><li>Playwright</li><li>Third-party API integration</li><li>Rate limiting and CORS</li><li>SQLite</li><li>PostgreSQL</li><li>SQLAlchemy and Alembic</li><li>Hybrid search (BM25 + FAISS)</li><li>Model evaluation (precision, recall, ROC-AUC)</li><li>Git and GitHub</li>
+          </ul>
+        </div>
+        <div class="level">
+          <h3>Familiar</h3>
+          <p class="desc">Studied or used in smaller exercises.</p>
+          <ul class="chips">
+            <li>SQL and MySQL</li><li>PHP forms</li><li>C++</li><li>scikit-learn</li><li>Transformers.js</li><li>Hugging Face</li><li>Postman</li><li>Google Colab</li>
+          </ul>
+        </div>
+        <div class="level">
+          <h3>Currently learning</h3>
+          <p class="desc">Still building confidence.</p>
+          <ul class="chips">
+            <li>Authentication and authorization</li><li>Deploying backend services</li><li>NumPy</li><li>Pandas</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Security shapes how I build backends and is a learning interest, not a profession. I am studying the OWASP Top 10 and practicing with Burp Suite, Wireshark, TryHackMe and Hack The Box. URL Guardian, in both versions, is my main security-related project.</p>
+    </section>
+
+    <section id="decisions">
+      <div class="sec-head">
+        <h2>Decisions I can walk through</h2>
+        <p>Each one has a reason, an alternative and a cost.</p>
+      </div>
+      <ul class="decisions">
+        <li>
+          <span class="where">Voting system</span>
+          <div>
+            <p class="what">Pay gas through a relayer</p>
+            <p>Students vote without owning a wallet, which makes a campus election usable. The cost is a new trusted component that holds credentials and must resist replayed requests.</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">Voting system</span>
+          <div>
+            <p class="what">Write down what the system does not protect</p>
+            <p>The README states that ballots are unencrypted, votes can be proven to a coercer and one admin key controls the election. A security design is easier to judge when its limits are listed.</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">RAG assistant</span>
+          <div>
+            <p class="what">Local embeddings, remote generation only</p>
+            <p>Documents are embedded and searched on the machine. Only the final prompt goes to an external model. A relevance threshold of 0.4 triggers a warning when retrieval is weak.</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">URL Guardian</span>
+          <div>
+            <p class="what">One rule per file, with a suppression layer</p>
+            <p>New rules do not touch existing code, and each rule can fail on its own. Suppression stops related signals from inflating the score, and every finding explains why it fired.</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">PaperWise</span>
+          <div>
+            <p class="what">Facts from the database, wording from the model</p>
+            <p>Page numbers and past-paper references are looked up, not generated, and unmatched citation markers are dropped. The cost is that a citation shows the passage supplied, not proof that it supports the sentence, and the README says so.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="background">
+      <div class="sec-head">
+        <h2>Background</h2>
+      </div>
+      <div class="two">
+        <div>
+          <h3>Education and training</h3>
+          <ul class="list">
+            <li>Bachelor of Science in Computer Science<span>Qurtuba University, Peshawar · final year (8th semester)</span></li>
+            <li>Saylani Mass IT Training Program<span>IT training</span></li>
+            <li>HCCDA-AI, Arfa Karim Technology Incubator<span>Huawei AI course, taught by Sir Aimal Khan</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Looking for</h3>
+          <ul class="list">
+            <li>Backend developer internship</li>
+            <li>Junior backend developer<span>Node.js, Express, MongoDB or Python</span></li>
+            <li>Junior software engineer</li>
+            <li>Full-stack roles that lean toward the backend</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <span>Jawad Abdul Bari · Peshawar, Khyber Pakhtunkhwa, Pakistan</span>
+    <span>Email: <a class="mono" href="mailto:jawadabdulbari.dev@gmail.com">jawadabdulbari.dev@gmail.com</a></span>
+    <span><a href="https://github.com/jawadkhatttak" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/jawad-abdul-bari/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </footer>
+</div>
+
+</body></html>
