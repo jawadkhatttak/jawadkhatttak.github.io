@@ -140,16 +140,36 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
   .decisions li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* proof section */
+.proof { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; gap: 24px; }
+.proof .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.verdicts { width: 100%; border-collapse: collapse; font-size: 14px; }
+.verdicts th, .verdicts td { text-align: left; padding: 9px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+.verdicts th { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+.verdicts .no { color: var(--warn); font-weight: 600; }
+.verdicts .yes { color: var(--ok); font-weight: 600; }
+.pdfbox { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.pdfbox iframe, .pdfbox object { display: block; width: 100%; height: 520px; border: 0; }
+.honest { font-size: 14px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 14px; max-width: 80ch; }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 8px; }
+.principles li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+.principles b { display: block; color: var(--ink); font-family: var(--font-display); font-size: 15px; margin-bottom: 2px; }
+.cmpwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.cmp { min-width: 860px; font-size: 13px; }
+.cmp th, .cmp td { padding: 8px 10px; }
+.cmp tr.me td { background: var(--tag); }
 </style>
 
-<meta name="description" content="Jawad Abdul Bari, final-year BSCS student in Peshawar. Backend projects in Node.js, FastAPI, PostgreSQL and Solidity, with source and documented limits.">
+<meta name="description" content="Jawad Abdul Bari, backend engineer in Peshawar. Built a phishing detector that flagged a live Facebook phishing page VirusTotal had no record of, plus an anonymous voting system and an exam tutor. Source, tests and documented limits.">
 <meta property="og:type" content="website"><meta property="og:title" content="Jawad Abdul Bari · Software Engineer | Backend">
-<meta property="og:description" content="Backend projects with tests, security hardening and honestly documented limits.">
+<meta property="og:description" content="Backend projects that solve real problems. A phishing detector that flagged a page VirusTotal had no record of, with the report as proof.">
 </head><body>
 <div class="wrap">
   <header class="bar">
     <strong>Jawad Abdul Bari</strong>
     <nav aria-label="Sections">
+      <a href="#proof">Proof</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#decisions">Decisions</a>
@@ -164,10 +184,11 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
         <p class="label">Final-year BSCS · Qurtuba University Peshawar</p>
         <h1 style="margin-top:14px">Jawad Abdul Bari</h1>
         <p class="role">Software Engineer | Backend</p>
-        <p class="intro">I am finishing a Bachelor of Science in Computer Science and looking for a backend developer internship or a junior backend role. I care most about what happens behind the interface: APIs, databases, authentication, validation and how a system fails.</p>
-        <p class="intro">My largest project is a university voting system that combines an Express backend, a relayer service and a Solidity contract on the Sepolia testnet. I learn by building a project end to end, then writing down what its design cannot do.</p>
+        <p class="intro">I build backend systems for real problems and test them against real data. My phishing detector flagged a live Facebook phishing page that <b>VirusTotal had no record of</b>, using an HTML-inspection layer I wrote myself. The scan report is in the <a href="#proof">proof section</a>.</p>
+        <p class="intro">I am finishing a BSCS at Qurtuba University and looking for a backend internship or junior backend role. My other projects are an anonymous university voting system (Express, a relayer and a Solidity contract) and an exam tutor for BISE Peshawar students. Every project documents what it cannot do.</p>
         <div class="actions">
-          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn primary" href="#proof">See the proof</a>
+          <a class="btn" href="#projects">Projects</a>
           <a class="btn" href="https://github.com/jawadkhatttak" target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/jawad-abdul-bari/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -178,12 +199,61 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
 <pre><span class="c">{</span>
   <span class="k">"degree"</span>: <span class="s">"BSCS, final year"</span>,
   <span class="k">"focus"</span>: [<span class="s">"Node.js and Express"</span>, <span class="s">"REST APIs"</span>, <span class="s">"FastAPI"</span>],
+  <span class="k">"proof"</span>: <span class="s">"caught a phishing page VirusTotal missed"</span>,
   <span class="k">"databases"</span>: [<span class="s">"MongoDB"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"SQLite"</span>],
   <span class="k">"also_built_with"</span>: [<span class="s">"Solidity"</span>, <span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Python"</span>],
   <span class="k">"open_to"</span>: [<span class="s">"backend internship"</span>, <span class="s">"junior backend developer"</span>, <span class="s">"junior software engineer"</span>]
 <span class="c">}</span></pre>
       </div>
     </div>
+
+    <section id="proof">
+      <div class="sec-head">
+        <h2>Proof it works on real threats</h2>
+        <p>Not a tutorial clone and not a wrapper around a reputation API. URL Guardian fetches the live page and inspects it, so it can flag phishing pages that blacklists have not caught yet.</p>
+      </div>
+
+      <div class="proof">
+        <div>
+          <p class="label">Case study · real scan report</p>
+          <h3 style="margin-top:8px;font-size:22px">A new Facebook credential-harvesting page</h3>
+          <p style="margin-top:8px;color:var(--muted)">The page imitated a Facebook account-security flow on an unrelated domain. VirusTotal returned nothing. A tool that relied on it alone would have called the page harmless. My own layers did not.</p>
+        </div>
+
+        <div class="cols">
+          <div>
+            <table class="verdicts">
+              <thead><tr><th>Layer</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>VirusTotal</td><td><span class="no">Nothing.</span> 0 / 0 engines, status <span class="mono">SCAN_QUEUED</span>: "records not found in database".</td></tr>
+                <tr><td>HTML inspection<br><span class="label">built by me</span></td><td><span class="yes">Detected, risk 100.</span> Password field on an isolated form, a Facebook brand mismatch on an unrelated domain, a JavaScript redirect, 100% external assets.</td></tr>
+                <tr><td>Correlation engine</td><td><span class="yes">Detected.</span> <span class="mono">CORR_CREDENTIAL_HARVESTING</span>, <span class="mono">CORR_BRAND_IMPERSONATION</span></td></tr>
+                <tr><td>Final verdict</td><td><span class="yes">CRITICAL, 100 / 100.</span> VirusTotal contributed zero points to the score.</td></tr>
+              </tbody>
+            </table>
+            <p class="honest" style="margin-top:16px">A zero from VirusTotal means "not known yet", not "safe". This is one case study, not a benchmark. My 28-sample evaluation and its limits are listed under the project below.</p>
+            <div class="links" style="margin-top:16px">
+              <a href="docs/facebook-phishing-report.pdf" download>Download the report (PDF)</a>
+              <a href="https://github.com/jawadkhatttak/URL-Guardian-v3#proof-it-catches-what-virustotal-misses" target="_blank" rel="noopener">Read the write-up</a>
+              <a href="https://github.com/jawadkhatttak/URL-Guardian-v3" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+          <div class="pdfbox">
+            <object data="docs/facebook-phishing-report.pdf#view=FitH" type="application/pdf" aria-label="Scan report for the Facebook phishing page">
+              <p style="padding:16px">The PDF cannot be shown in this browser. <a href="docs/facebook-phishing-report.pdf">Open the report</a>.</p>
+            </object>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">What I mean by "not a tutorial project"</h3>
+      <ul class="principles">
+        <li><b>A real problem</b>Phishing pages that blacklists miss, university elections, exam preparation for a specific board.</li>
+        <li><b>Real inputs</b>Live web pages, real DNS and WHOIS data, real textbooks and past papers, a real test network.</li>
+        <li><b>Measured</b>Precision, recall and ROC-AUC for the detector. 96.0% top-3 retrieval for PaperWise. 119, 266 and 37 automated tests.</li>
+        <li><b>Honest limits</b>Every README says what the project does not do, so a reviewer can judge it quickly.</li>
+      </ul>
+    </section>
 
     <section id="projects">
       <div class="sec-head">
@@ -192,6 +262,24 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
       </div>
 
       <div class="projects">
+<article class="proj">
+          <div class="top"><h3>URL Guardian: phishing URL analysis engine</h3><span class="pill ok">3 versions · latest v3 · flagged a page VirusTotal missed</span></div>
+          <div>
+            <p class="lead">Runs a URL through independent layers, correlates the signals and returns an explainable 0 to 100 risk score. Built in three versions, each one fixing a limit of the last.</p>
+            <ul class="pts">
+              <li><b>v1, frontend only:</b> 16 one-file rules (edit-distance typosquats, homographs, punycode, entropy, the <span class="mono">@</span> trick) and a suppression layer so overlapping signals are not counted twice.</li>
+              <li><b>v2, backend:</b> Express 5 API running DNS, WHOIS, HTML analysis and VirusTotal in parallel, with a correlation engine. Hardened with http/https only, a 2048-character limit, per-IP rate limiting, a CORS allowlist, helmet, a 10 KB body limit and keys in a git-ignored <span class="mono">.env</span>.</li>
+              <li><b>v3, persistence and evaluation:</b> SQLite scan history behind a versioned <span class="mono">/api/v1/scans</span> API, an evaluation harness, and a logistic regression written from scratch and blended with the heuristic.</li>
+              <li><b>Result on a live threat:</b> flagged a new Facebook phishing page that VirusTotal had no record of, scored CRITICAL (100) by the HTML layer and correlation engine. <a href="#proof">See the report</a>.</li>
+              <li><b>Finding:</b> on a 28-sample corpus the model had perfect precision but lower recall than the heuristic (86.7%), and the hybrid only matched it. The ML added nothing measurable.</li>
+            </ul>
+          </div>
+          <div class="facts">
+            <div><h4 class="label">Stack</h4><ul class="chips"><li>Node.js</li><li>Express 5</li><li>SQLite (node:sqlite)</li><li>React 19</li><li>Vite</li><li>helmet</li><li>VirusTotal API</li><li>WhoisJSON API</li><li>ScrapingBee</li><li>node:test</li></ul></div>
+            <div><h4 class="label">Limits, as documented in the repo</h4><p>28 samples, so metrics are indicative only. Shortened URLs are not expanded, and a typosquat rule flags bbc.com against abc. Scores are heuristic, not a sole security control.</p></div>
+            <div class="links"><a href="https://github.com/jawadkhatttak/URL-Guardian-v3" target="_blank" rel="noopener">v3</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v2" target="_blank" rel="noopener">v2</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v1" target="_blank" rel="noopener">v1</a></div>
+          </div>
+        </article>
 
         <article class="proj">
           <div class="top">
@@ -199,7 +287,7 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
             <span class="pill warn">Final-year project · prototype</span>
           </div>
           <div>
-            <p class="lead">Anonymous elections for a university. A student proves they are eligible without revealing who they are, and the vote count is public.</p>
+            <p class="lead">Anonymous elections for a university. A student proves they are eligible without revealing who they are, and the vote count is public. The literature review compares it with nine existing e-voting approaches, and none offers all six properties together (table below).</p>
             <ul class="pts">
               <li>Students create a voting identity in the browser and prove eligibility with a Semaphore zero-knowledge proof.</li>
               <li>A Solidity contract on Sepolia enforces one vote per registered student, rejects votes after the deadline and exposes results through <span class="mono">getResults()</span>.</li>
@@ -227,23 +315,34 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
               <a href="https://github.com/jawadkhatttak/Blockchain-based-Voting-system-for-university" target="_blank" rel="noopener">Source on GitHub</a>
             </div>
           </div>
+                  <div style="grid-column:1/-1">
+            <h4 class="label" style="margin:0 0 8px">Research gap: how it compares with nine existing approaches</h4>
+            <p class="honest" style="margin-bottom:12px">From the literature review (thesis, Table 2.2). "n/s" means the source consulted does not state the property, and no entry was filled from other knowledge. So this is a comparison of what the sources state, not a claim that the others are bad: several of them are good at the properties they were designed for. The point is that none of them offers all six together.</p>
+            <div class="cmpwrap"><table class="verdicts cmp">
+              <thead><tr><th>Approach</th><th>C1 Anonymous eligibility</th><th>C2 One vote each</th><th>C3 No wallet</th><th>C4 Identity kept apart</th><th>C5 Public check</th><th>C6 Admin tools</th></tr></thead>
+              <tbody><tr><td>Helios 2.0 (Adida et al., 2009)</td><td class="no">No: voters known to server</td><td>n/s</td><td class="yes">Yes</td><td>Partly: encrypted, but trustees decrypt</td><td class="yes">Yes: open audit</td><td>n/s</td></tr><tr><td>Estonian i-voting (Springall et al., 2014)</td><td>n/s</td><td>n/s</td><td class="yes">Yes</td><td>n/s</td><td class="no">No: not end-to-end verifiable</td><td>n/s</td></tr><tr><td>Voatz (Specter et al., 2020)</td><td>n/s</td><td>n/s</td><td class="yes">Yes</td><td>Claimed; side channel found</td><td class="no">No public security model</td><td>n/s</td></tr><tr><td>Swiss Post (Lewis et al., 2019)</td><td>n/s</td><td>n/s</td><td class="yes">Yes</td><td>Verifiable shuffle</td><td>Broken by trapdoor</td><td>n/s</td></tr><tr><td>Pakistan iVOTE (Election Commission of Pakistan, n.d.)</td><td>n/s</td><td>Registration per voter</td><td class="yes">Yes</td><td class="no">No: no ballot secrecy</td><td class="no">No audit trail</td><td>n/s</td></tr><tr><td>Open Vote Network (McCorry et al., 2017)</td><td>n/s</td><td>Enforced by contract</td><td class="no">No: Ethereum accounts</td><td class="yes">Yes: private unless all others collude</td><td class="yes">Yes</td><td>Small scale</td></tr><tr><td>ElectAnon (Onur &amp; Yurdakul, 2023)</td><td class="yes">Yes: Semaphore</td><td>Implied by Semaphore</td><td>n/s</td><td class="yes">Yes: ZK proofs</td><td class="yes">Yes: self-tallying</td><td>Timed state machines</td></tr><tr><td>MACI (Privacy &amp; Scaling Explorations, n.d.)</td><td>n/s</td><td>Unique key each</td><td class="no">No: Ethereum key</td><td class="yes">Yes: coordinator decrypts</td><td class="yes">Yes: proof of tally</td><td>Run by operator</td></tr><tr><td>zkVoting (Park et al., 2024)</td><td>n/s</td><td>n/s</td><td>n/s</td><td class="yes">Yes</td><td class="yes">Yes</td><td>n/s</td></tr><tr class="me"><td><b>This system</b></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes, within the protocol</td><td class="yes">Yes</td><td class="yes">Yes</td></tr></tbody>
+            </table></div>
+            <p class="honest" style="margin-top:12px">Limit: this system publishes ballots on-chain, so it does not provide ballot secrecy. C4 means the voter's identity is kept apart from the vote, not that the vote is hidden.</p>
+          </div>
         </article>
 
         <article class="proj">
-          <div class="top"><h3>URL Guardian: phishing URL analysis engine</h3><span class="pill ok">3 versions · latest v3</span></div>
+          <div class="top"><h3>PaperWise: exam tutor for BISE Peshawar</h3><span class="pill ok">Public · runs locally · demo video in README</span></div>
           <div>
-            <p class="lead">Runs a URL through independent layers, correlates the signals and returns an explainable 0 to 100 risk score. Built in three versions, each one fixing a limit of the last.</p>
+            <p class="lead">A study tool for Class 9 and 10 Chemistry and Physics. A student asks a question and gets an exam-style answer with textbook page citations, sees where it appeared in past papers, then practises with marking and mock exams.</p>
             <ul class="pts">
-              <li><b>v1, frontend only:</b> 16 one-file rules (edit-distance typosquats, homographs, punycode, entropy, the <span class="mono">@</span> trick) and a suppression layer so overlapping signals are not counted twice.</li>
-              <li><b>v2, backend:</b> Express 5 API running DNS, WHOIS, HTML analysis and VirusTotal in parallel, with a correlation engine. Hardened with http/https only, a 2048-character limit, per-IP rate limiting, a CORS allowlist, helmet, a 10 KB body limit and keys in a git-ignored <span class="mono">.env</span>.</li>
-              <li><b>v3, persistence and evaluation:</b> SQLite scan history behind a versioned <span class="mono">/api/v1/scans</span> API, an evaluation harness, and a logistic regression written from scratch and blended with the heuristic.</li>
-              <li><b>Finding:</b> on a 28-sample corpus the model had perfect precision but lower recall than the heuristic (86.7%), and the hybrid only matched it. The ML added nothing measurable.</li>
+              <li>Built around a real exam: it shows how often a topic was asked in past papers and runs timed mock exams in the board pattern (65 marks, 180 minutes).</li>
+              <li>Hybrid retrieval: FAISS embeddings and BM25 merged by rank fusion. If no AI key works, it quotes the textbook instead.</li>
+              <li>Page numbers and past-paper references come from the database, never from the model, and a citation that matches no retrieved passage is removed.</li>
+              <li>FastAPI with PostgreSQL, SQLAlchemy and Alembic migrations. React 19 and TypeScript frontend, with progress kept in the browser.</li>
+              <li>Transcribed past-paper questions stay unreviewed until a person approves them. 266 backend and 37 frontend tests, per the README.</li>
             </ul>
           </div>
           <div class="facts">
-            <div><h4 class="label">Stack</h4><ul class="chips"><li>Node.js</li><li>Express 5</li><li>SQLite (node:sqlite)</li><li>React 19</li><li>Vite</li><li>helmet</li><li>VirusTotal API</li><li>WhoisJSON API</li><li>ScrapingBee</li><li>node:test</li></ul></div>
-            <div><h4 class="label">Limits, as documented in the repo</h4><p>28 samples, so metrics are indicative only. Shortened URLs are not expanded, and a typosquat rule flags bbc.com against abc. Scores are heuristic, not a sole security control.</p></div>
-            <div class="links"><a href="https://github.com/jawadkhatttak/URL-Guardian-v3" target="_blank" rel="noopener">v3</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v2" target="_blank" rel="noopener">v2</a><a href="https://github.com/jawadkhatttak/URL-Guardian-v1" target="_blank" rel="noopener">v1</a></div>
+            <div><h4 class="label">Stack</h4><ul class="chips"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>FAISS</li><li>BM25</li><li>React 19</li><li>TypeScript</li><li>pytest</li><li>Vitest</li></ul></div>
+            <div><h4 class="label">Measured</h4><p>Right textbook page in the top 3 for 96.0% of 101 development questions. AI answers judged correct for 81% of 37 questions (74% on textbook ones). Small sets, written and judged with AI help, not by an examiner.</p></div>
+            <div><h4 class="label">Limits</h4><p>Textbooks and papers are not included for copyright reasons, so a fresh copy starts empty. Built for one Windows PC, no accounts. Source only; the content is not included.</p></div>
+            <div class="links"><a href="https://github.com/jawadkhatttak/PaperWise" target="_blank" rel="noopener">Source on GitHub</a></div>
           </div>
         </article>
 
@@ -278,25 +377,6 @@ footer { padding-top: 40px; border-top: 1px solid var(--line); display: flex; fl
             </div>
           </div>
         </article>
-
-        <article class="proj">
-          <div class="top"><h3>PaperWise: exam tutor for BISE Peshawar</h3><span class="pill plain">Nearly complete · runs locally</span></div>
-          <div>
-            <p class="lead">A study tool for Class 9 and 10 Chemistry and Physics. A student asks a question and gets an exam-style answer with textbook page citations, sees where it appeared in past papers, then practises with marking and mock exams.</p>
-            <ul class="pts">
-              <li>Hybrid retrieval: FAISS embeddings and BM25 merged by rank fusion. If no AI key works, it quotes the textbook instead.</li>
-              <li>Page numbers and past-paper references come from the database, never from the model, and a citation that matches no retrieved passage is removed.</li>
-              <li>FastAPI with PostgreSQL, SQLAlchemy and Alembic migrations. React 19 and TypeScript frontend, with progress kept in the browser.</li>
-              <li>Transcribed past-paper questions stay unreviewed until a person approves them. 216 backend and 25 frontend tests, per the README.</li>
-            </ul>
-          </div>
-          <div class="facts">
-            <div><h4 class="label">Stack</h4><ul class="chips"><li>Python 3.12</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>FAISS</li><li>BM25</li><li>React 19</li><li>TypeScript</li><li>pytest</li><li>Vitest</li></ul></div>
-            <div><h4 class="label">Measured</h4><p>Right textbook page in the top 3 for 96.0% of 101 development questions. AI answers judged correct for 81% of 37 questions (74% on textbook ones). Small sets, written and judged with AI help, not by an examiner.</p></div>
-            <div><h4 class="label">Limits</h4><p>Textbooks and papers are not included for copyright reasons, so a fresh copy starts empty. One Windows PC, no accounts. Repository not public yet.</p></div>
-          </div>
-        </article>
-
       </div>
 
       <h3 class="sub">Smaller projects</h3>
